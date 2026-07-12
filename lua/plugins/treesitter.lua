@@ -11,3 +11,9 @@ require'illuminate'.configure({
   -- providers: provider used to get references in the buffer, ordered by priority
   providers = { 'lsp', 'treesitter', },
 })
+
+vim.api.nvim_create_autocmd('FileType', { pattern = 'ledger',
+  callback = function(ev)
+    vim.treesitter.start(ev.buf, 'ledger')
+  end
+})
