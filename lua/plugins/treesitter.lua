@@ -12,8 +12,8 @@ require'illuminate'.configure({
   providers = { 'lsp', 'treesitter', },
 })
 
-vim.api.nvim_create_autocmd('FileType', { pattern = 'ledger',
+vim.api.nvim_create_autocmd('FileType', { pattern = '*',
   callback = function(ev)
-    vim.treesitter.start(ev.buf, 'ledger')
+    pcall(vim.treesitter.start, ev.buf)
   end
 })
