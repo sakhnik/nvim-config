@@ -3,18 +3,19 @@ local cmd = vim.api.nvim_command
 
 local augid = vim.api.nvim_create_augroup('misc', {clear = true})
 
--- When editing a file, always jump to the last known cursor position.
--- Don't do it when the position is invalid or when inside an event handler
--- (happens when dropping a file on gvim).
-vim.api.nvim_create_autocmd('BufReadPost', {
-  group = augid,
-  pattern = '*',
-  callback = function()
-    local line = vim.fn.line
-    if line([['"]]) > 0 and line([['"]]) <= line("$") then
-      cmd [[normal g`"]]
+-- Restore cursor to file position in previous editing session
+vim.api.nvim_create_autocmd("BufReadPost", {
+  callback = function(args)
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    local line_count = vim.api.nvim_buf_line_count(args.buf)
+    if mark[1] > 0 and mark[1] <= line_count then
+      vim.api.nvim_win_set_cursor(0, mark)
+      -- defer centering slightly so it's applied after render
+      vim.schedule(function()
+        vim.cmd("normal! zz")
+      end)
     end
-  end
+  end,
 })
 
 -- Don't preserve a buffer when reading from stdin
