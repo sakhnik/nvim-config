@@ -5,6 +5,10 @@ vim.pack.add {
   { src = 'https://github.com/RRethy/vim-illuminate', },
 }
 
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 4
+
 vim.g.matchup_matchparen_offscreen = { method = "popup" }
 
 require'illuminate'.configure({
