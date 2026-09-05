@@ -2,7 +2,12 @@
 -- insert mode completion options
 vim.o.autocomplete = true
 vim.o.complete = "o,.,w,b,u"
-vim.o.completeopt = "fuzzy,menuone,noselect,popup"
+vim.o.completeopt = "fuzzy,menuone,popup"
+if vim.version.ge(vim.version(), {0, 12, 99}) then
+  vim.o.completeopt = vim.o.completeopt .. ',preselect'
+else
+  vim.o.completeopt = vim.o.completeopt .. ',noselect'
+end
 vim.o.pumheight = 7
 vim.o.pummaxwidth = 80
 vim.o.wildmode = 'noselect,longest,full'
@@ -25,7 +30,7 @@ vim.opt.findfunc = "v:lua.my_find"
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'TelescopePrompt',
   callback = function()
-    vim.bo.autocomplete = false;
+    vim.bo.autocomplete = false
   end,
 })
 

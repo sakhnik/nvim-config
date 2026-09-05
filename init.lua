@@ -17,11 +17,11 @@ vim.o.copyindent = true
 vim.o.expandtab = true
 vim.o.hidden = false
 vim.o.autowrite = true
+vim.o.autoread = true
 vim.o.mouse = 'n'
 vim.o.termguicolors = true
 vim.o.completeopt = 'menu,preview'
 vim.o.shortmess = 'ac'
---vim.o.messagesopt = 'wait:500,history:500'
 if vim.fn.has('win32') == 1 then
   -- 'shellslash' may be necessary for lsp to detect workspace directories
   -- (for lua specifically)
@@ -69,26 +69,26 @@ vim.keymap.set('n', '<leader>yy', [[:%y+<cr>]], { noremap = true })
 require('vim._core.ui2').enable({
   enable = true, -- Whether to enable or disable the UI.
   msg = { -- Options related to the message module.
-    ---@type 'cmd'|'msg' Default message target, either in the
-    ---cmdline or in a separate ephemeral message window.
     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
-    ---or table mapping |ui-messages| kinds and triggers to a target.
+    ---or table mapping |ui-messages| kinds, triggers and IDs to a target.
+    ---Table keys are matched as a Lua pattern to the message ID. 'default'
+    ---mapping applies to any omitted kind: { default = 'cmd', progress = 'msg' }.
     targets = 'cmd',
-    cmd = { -- Options related to messages in the cmdline window.
-      height = 0.5 -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
     dialog = { -- Options related to dialog window.
       height = 0.5, -- Maximum height.
     },
     msg = { -- Options related to msg window.
       height = 0.5, -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
     },
     pager = { -- Options related to message window.
-      height = 1, -- Maximum height.
+      height = 0.999, -- Maximum height.
     },
   },
 })
+
+if vim.version.ge(vim.version(), {0, 12, 99}) then
+  vim.o.messagesopt = 'hit-enter,history:500,maxheight:50,pager:<CR>,timeout:4000'
+end
 
 require'local.digraphs'
 require'local.autocmds'
