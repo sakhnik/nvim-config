@@ -3,7 +3,11 @@ vim.pack.add {
   { src = 'https://github.com/nvim-lua/plenary.nvim', },
 }
 
-require'mini.icons'.setup {}
+require'mini.icons'.setup {
+  extension = {
+    ['hpp'] = { glyph = '', hl = 'MiniIconsPurple' },
+  },
+}
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'lua',
