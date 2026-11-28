@@ -15,7 +15,7 @@ vim.pack.add {
   { src = 'https://github.com/mh21/errormarker.vim' },
   { src = 'https://github.com/sirtaj/vim-openscad' },
   { src = 'https://github.com/plasticboy/vim-markdown' },
-  { src = 'https://github.com/Kris2k/A.vim' },
+  { src = 'https://github.com/rgroli/other.nvim' },
   { src = 'https://github.com/ledger/vim-ledger' },
   {
     src = 'https://github.com/folke/which-key.nvim',
@@ -40,3 +40,9 @@ vim.g.ledger_fold_blanks = 1
 require'nvim-surround'.setup {}
 require'which-key'.setup {}
 require'copyright-updater'.setup {}
+
+require("other-nvim").setup({
+  mappings = { "c", },
+})
+
+vim.api.nvim_set_keymap("n", "<leader>ll", "<cmd>:Other<CR>", { noremap = true, silent = true, desc = 'Quickly open other file for the current buffer' })
