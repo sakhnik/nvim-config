@@ -53,4 +53,14 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end
 })
 
+-- Modify statusline to display the terminal title
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function()
+    vim.o.statusline = vim.o.statusline:gsub(
+      "%%f",
+      "%%f%%{&buftype ==# 'terminal' ? ' '.get(b:, 'term_title', '') : ''}"
+    )
+  end,
+})
+
 return M
