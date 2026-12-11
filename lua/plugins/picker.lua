@@ -1,9 +1,9 @@
 vim.pack.add {
   { src = 'https://github.com/nvim-lua/popup.nvim', },
-  { src = 'https://github.com/nvim-telescope/telescope.nvim', },
+  { src = 'https://github.com/nvim-telescope/telescope.nvim', version = 'next' },
   { src = 'https://github.com/nvim-telescope/telescope-live-grep-args.nvim', },
-  { src = 'https://github.com/nvim-telescope/telescope-ui-select.nvim', },
   { src = 'https://github.com/protex/better-digraphs.nvim', },
+  { src = 'https://github.com/folke/snacks.nvim', },
 }
 
 local telescope = require 'telescope'
@@ -35,7 +35,21 @@ telescope.setup({
 })
 
 telescope.load_extension("live_grep_args")
-telescope.load_extension("ui-select")
+
+require'snacks'.setup {
+  bigfile = { enabled = true },
+  --dashboard = { enabled = true },
+  --explorer = { enabled = true },
+  --indent = { enabled = true },
+  input = { enabled = true },
+  picker = { enabled = true },
+  --notifier = { enabled = true },
+  --quickfile = { enabled = true },
+  --scope = { enabled = true },
+  --scroll = { enabled = true },
+  --statuscolumn = { enabled = true },
+  --words = { enabled = true },
+}
 
 vim.keymap.set('n', '<leader>f', function() require'telescope.builtin'.builtin() end,
   {noremap = true, silent = true, desc = 'Telescope: select a finder'})
