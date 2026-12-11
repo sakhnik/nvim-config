@@ -5,6 +5,7 @@
 --vim.g.loaded_netrw = 1
 --vim.g.loaded_netrwPlugin = 1
 vim.g.netrw_liststyle = 3
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 
 vim.o.fileencodings = 'utf-8,cp1251,default'
 vim.o.ignorecase = true
