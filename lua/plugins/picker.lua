@@ -41,8 +41,18 @@ require'snacks'.setup {
   --dashboard = { enabled = true },
   --explorer = { enabled = true },
   --indent = { enabled = true },
-  input = { enabled = true },
-  picker = { enabled = true },
+  input = {
+    enabled = true,
+    win = {
+      style = "input",
+      position = "bottom",
+    },
+  },
+  picker = {
+    enabled = true,
+    preset = "ivy",
+    layout = { position = "bottom" }
+  },
   --notifier = { enabled = true },
   --quickfile = { enabled = true },
   --scope = { enabled = true },
