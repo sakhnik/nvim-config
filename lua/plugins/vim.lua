@@ -42,7 +42,11 @@ require'which-key'.setup {}
 require'copyright-updater'.setup {}
 
 require("other-nvim").setup({
-  mappings = { "c", },
+  mappings = {
+    { pattern = "(.*)%.cpp$", target = { "%1.hpp", "%1.h", }, },
+    { pattern = "(.*)%.hpp$", target = "%1.cpp", },
+    { pattern = "(.*)%.h$", target = { "%1.cpp", "%1.c" }, },
+  },
 })
 
 vim.api.nvim_set_keymap("n", "<leader>ll", "<cmd>:Other<CR>", { noremap = true, silent = true, desc = 'Quickly open other file for the current buffer' })
