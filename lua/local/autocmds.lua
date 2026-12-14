@@ -1,18 +1,22 @@
 local M = {}
-local cmd = vim.api.nvim_command
 
 local augid = vim.api.nvim_create_augroup('misc', {clear = true})
 
 -- Restore cursor to file position in previous editing session
 vim.api.nvim_create_autocmd("BufReadPost", {
   callback = function(args)
+    if vim.api.nvim_get_mode().mode ~= "n" then
+      return
+    end
     local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
     local line_count = vim.api.nvim_buf_line_count(args.buf)
     if mark[1] > 0 and mark[1] <= line_count then
       vim.api.nvim_win_set_cursor(0, mark)
       -- defer centering slightly so it's applied after render
       vim.schedule(function()
-        vim.cmd("normal! zz")
+        if vim.api.nvim_get_mode().mode == "n" then
+          vim.cmd("normal! zz")
+        end
       end)
     end
   end,
